@@ -465,6 +465,16 @@ div.pubauthor {
 a.pubauthor {
     // color:#5b2503;
 }
+.pub-toggle {
+  margin-right: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $blue;
+  font: inherit;
+  cursor: pointer;
+}
+
 div.pubInfo {
 	margin-left: 15px;
 	border-left-style: solid;

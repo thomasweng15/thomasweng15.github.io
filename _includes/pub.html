@@ -17,16 +17,6 @@
         <div class="pubauthor" style="margin-bottom: 3px;">
             {{pub.authors}}
         </div>
-        <div id="bib{{pub.short_id}}" style="display:none">
-            <blockquote>
-                <pre style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; font-family: 'Courier New', Courier, monospace; font-size: 0.9em;">{{pub.bib}}</pre>
-            </blockquote>
-        </div>
-        <div id="abs{{pub.short_id}}" style="display:none">
-            <blockquote style="background-color: #f9f9f9; padding: 15px; border-radius: 5px; border-left: 3px solid #ddd; margin: 10px 0; line-height: 1.6;">
-                {{pub.abs}}
-            </blockquote>
-        </div>
         <div class="pubjournal" style="margin-bottom: 6px;">
             {% if pub.award %}
                 {{pub.venue}} - {{pub.award}}
@@ -39,15 +29,24 @@
                 <a href="{{pub.site}}" style="margin-right: 5px;">[Project Page]</a>
             {% endif %}
             {% if pub.bib != null %}
-                <a href="javascript:copy(div{{pub.short_id}}, bib{{pub.short_id}})" style="margin-right: 5px;">[Bibtex]</a>
+                <button type="button" class="pub-toggle" aria-controls="bib{{pub.short_id}}" aria-expanded="false">[Bibtex]</button>
             {% endif %}
             {% if pub.abs != null %}
-                <a href="javascript:copy(div{{pub.short_id}}, abs{{pub.short_id}})" style="margin-right: 5px;">[Abstract]</a>
+                <button type="button" class="pub-toggle" aria-controls="abs{{pub.short_id}}" aria-expanded="false">[Abstract]</button>
             {% endif %}
             {% for link in pub.links %}
                 <a href="{{link[1]}}" style="margin-right: 5px;">{{link[0]}}</a>
             {% endfor %}
         </div>
-        <div id="div{{pub.short_id}}" class="pubInfo"></div>
+        <div id="bib{{pub.short_id}}" class="pubInfo" hidden>
+            <blockquote>
+                <pre style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; font-family: 'Courier New', Courier, monospace; font-size: 0.9em;">{{pub.bib}}</pre>
+            </blockquote>
+        </div>
+        <div id="abs{{pub.short_id}}" class="pubInfo" hidden>
+            <blockquote style="background-color: #f9f9f9; padding: 15px; border-radius: 5px; border-left: 3px solid #ddd; margin: 10px 0; line-height: 1.6;">
+                {{pub.abs}}
+            </blockquote>
+        </div>
     </td>
 </tr>
